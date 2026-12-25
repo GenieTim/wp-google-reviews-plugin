@@ -1,5 +1,8 @@
 {
     "require": {
         "skagarwal/google-places-api": "^2.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5 || ^12.5 || ^13.5"
     }
 }
