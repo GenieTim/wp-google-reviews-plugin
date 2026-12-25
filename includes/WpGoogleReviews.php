@@ -129,7 +129,7 @@ class WpGoogleReviews
 
         $this->load_dependencies();
         $settings = $this->wpsf->get_settings();
-        $googlePlaces = new PlacesApi($settings['general_google_api_key']);
+        $googlePlaces = $this->create_places_api($settings['general_google_api_key']);
         $placeDetails = $googlePlaces->placeDetails($placeId, [
             'language' => get_locale(),
             'fields' => 'name,icon,photo,url,rating,reviews'
@@ -140,5 +140,10 @@ class WpGoogleReviews
         set_transient($transient_key, $placeDetails, 2 * 24 * HOUR_IN_SECONDS);
 
         return $placeDetails;
+    }
+
+    protected function create_places_api(string $api_key): PlacesApi
+    {
+        return new PlacesApi($api_key);
     }
 }
